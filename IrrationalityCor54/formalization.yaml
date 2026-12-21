@@ -33,16 +33,16 @@ sources:
   - title: >-
       Irrationality exponents of Euler's infinite product ∏(1 − b⁻ⁿ), of Ramanujan's third-order
       mock theta functions and of related q-series at q = ±1/b, Corollary 5.4
-    type: original-proof
+    type: paper
     authors:
       - "Mario Klingemann"
     id: "hexagon:2612.04450v1"
     location: "https://hexagonmath.org/2612.04450v1"
-    relationship: other
+    relationship: formalizes
     note: >-
       The result and its proof first appeared in this paper, written in a project in which AI
       models (Gemini Neon, Claude Fable 5.2, Claude Opus 5.5) did the mathematics under the
-      author's direction; the paper is under review at Hexagon. The formalisation follows its
+      author's direction; the paper was published on Hexagon on 20 Dec 2026. The formalisation follows its
       proofs (Sections 2–5).
     license: "CC BY 4.0"
     author_endorsement: participated

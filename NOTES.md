@@ -9,7 +9,7 @@ project path. Instances working on mock-theta-census: check here before preparin
 
 | Folder | Result | mock-theta-census pin | Status |
 |---|---|---|---|
-| `IrrationalityCor54` | Irrationality paper (hexagon:2612.04450v1), Corollary 5.4: the seven third-order mock theta functions at `q = 1/b`, `\|b\| ≥ 2` | `ad5901ebc1f6c9b3f46feeb1935d37157c46a5e3` (= `lean/` of `e56de13`, tag `lean-root-e56de13`) | first submission (`f125a71`) failed: read-only build directory; fixed, resubmitted 21 Dec 2026 (`5e8483d`); mechanical verification passed 21 Dec 2026, in editorial review |
+| `IrrationalityCor54` | Irrationality paper (hexagon:2612.04450v1), Corollary 5.4: the seven third-order mock theta functions at `q = 1/b`, `\|b\| ≥ 2` | `ad5901ebc1f6c9b3f46feeb1935d37157c46a5e3` (= `lean/` of `e56de13`, tag `lean-root-e56de13`) | first submission (`f125a71`) failed: read-only build directory; fixed, resubmitted 21 Dec 2026 (`5e8483d`); mechanical verification passed; editorial review asked for the paper source as `type: paper`, `relationship: formalizes` (not `original-proof`); fixed, third submission 21 Dec 2026 |
 
 ## How an entry is built
 
@@ -44,3 +44,9 @@ project path. Instances working on mock-theta-census: check here before preparin
 https://submit.palomar-registry.org/ with the repository, the full SHA of the pushed commit
 (`git rev-parse HEAD`) and the project path; sign in with GitHub to prove write access; keep the
 status page link (Palomar does not send email).
+
+## Lessons from the reviews
+
+- A result first published in a paper is `type: paper` (or `article`, `book`) with
+  `relationship: formalizes`; `type: original-proof` is only for results first presented by the
+  formalisation itself.
