@@ -9,7 +9,7 @@ project path. Instances working on mock-theta-census: check here before preparin
 
 | Folder | Result | mock-theta-census pin | Status |
 |---|---|---|---|
-| `IrrationalityCor54` | Irrationality paper (hexagon:2612.04450v1), Corollary 5.4: the seven third-order mock theta functions at `q = 1/b`, `\|b\| ≥ 2` | `e56de133e136a535f96e48972fa9a8a8d2e9dd8a` | prepared 21 Dec 2026; not yet submitted |
+| `IrrationalityCor54` | Irrationality paper (hexagon:2612.04450v1), Corollary 5.4: the seven third-order mock theta functions at `q = 1/b`, `\|b\| ≥ 2` | `e56de133e136a535f96e48972fa9a8a8d2e9dd8a` | submitted 21 Dec 2026 (commit `f125a71`); in review |
 
 ## How an entry is built
 
