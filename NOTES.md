@@ -9,13 +9,16 @@ project path. Instances working on mock-theta-census: check here before preparin
 
 | Folder | Result | mock-theta-census pin | Status |
 |---|---|---|---|
-| `IrrationalityCor54` | Irrationality paper (hexagon:2612.04450v1), Corollary 5.4: the seven third-order mock theta functions at `q = 1/b`, `\|b\| ≥ 2` | `e56de133e136a535f96e48972fa9a8a8d2e9dd8a` | submitted 21 Dec 2026 (commit `f125a71`); in review |
+| `IrrationalityCor54` | Irrationality paper (hexagon:2612.04450v1), Corollary 5.4: the seven third-order mock theta functions at `q = 1/b`, `\|b\| ≥ 2` | `ad5901ebc1f6c9b3f46feeb1935d37157c46a5e3` (= `lean/` of `e56de13`, tag `lean-root-e56de13`) | first submission (`f125a71`) failed: read-only build directory; fixed, resubmitted 21 Dec 2026 |
 
 ## How an entry is built
 
 - `Challenge.lean` imports only Mathlib and defines everything it states (Palomar rule); the
   `Solution.lean` repeats those definitions verbatim (Comparator compares definition bodies) and
   proves the theorems from `MockTheta` through bridge lemmas.
+- Palomar lets a dependency write only below `<package>/.lake` and ignores Lake's `subDir`, so
+  mock-theta-census is required at a commit whose tree is its `lean/` folder (a parentless commit
+  tagged `lean-root-<sha7>`, made with `git commit-tree <sha>:lean`), not with `subDir = "lean"`.
 - The mock-theta-census pin appears in three places: `lakefile.toml`, `lake-manifest.json`,
   `formalization.yaml` (`repository.substantive_formalization.revision`); change them together.
 - Toolchain: Lean `v4.36.0`, Mathlib `v4.36.0`, as in mock-theta-census. Palomar's minimum is
@@ -32,8 +35,9 @@ project path. Instances working on mock-theta-census: check here before preparin
 - `lake comparator`: "Your solution is okay!" (run with `--inadvisably-no-sandbox`, as `bwrap`
   is not available on the machine used; Palomar runs it sandboxed). Negative control: changing
   `≤` to `<` in the Challenge's `IrrationalityExponentLE` makes it fail ("Const does not match").
-- Fresh checkout (everything fetched from GitHub, `lake exe cache get && lake build`): builds
-  (7954 jobs), mock-theta-census at the pinned commit, manifest unchanged; axioms as above.
+- Fresh checkout (everything fetched from GitHub, `lake exe cache get && lake build`), with the
+  sources of MockTheta and RogersRamanujan read-only and only their `.lake` writable (as in
+  Palomar's sandbox): builds (7954 jobs), manifest unchanged; axioms as above.
 
 ## Submitting
 

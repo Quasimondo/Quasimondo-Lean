@@ -12,7 +12,8 @@ project:
     The proof uses explicit Padé-type approximants with cancelled cyclotomic divisors; for χ and
     ρ it works over the Eisenstein integers. This repository is a thin wrapper: the statements
     are self-contained over Mathlib, and the proofs come from the formalisation of the whole paper
-    in the mock-theta-census repository (Lake package MockTheta, folder lean/).
+    in the mock-theta-census repository (Lake package MockTheta, folder lean/; pinned commit
+    ad5901ebc1f6c9b3f46feeb1935d37157c46a5e3 is that folder at e56de13 as a standalone package root).
   authors:
     - "Mario Klingemann"
   license: "MIT"
@@ -22,7 +23,7 @@ project:
 repository:
   substantive_formalization:
     id: "https://github.com/Quasimondo/mock-theta-census"
-    revision: "e56de133e136a535f96e48972fa9a8a8d2e9dd8a"
+    revision: "ad5901ebc1f6c9b3f46feeb1935d37157c46a5e3"
 
 classification:
   arxiv: ["math.NT"]

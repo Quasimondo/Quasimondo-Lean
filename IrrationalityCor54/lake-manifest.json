@@ -17,12 +17,12 @@
   {
    "url": "https://github.com/Quasimondo/mock-theta-census",
    "type": "git",
-   "subDir": "lean",
+   "subDir": null,
    "scope": "",
-   "rev": "e56de133e136a535f96e48972fa9a8a8d2e9dd8a",
+   "rev": "ad5901ebc1f6c9b3f46feeb1935d37157c46a5e3",
    "name": "MockTheta",
    "manifestFile": "lake-manifest.json",
-   "inputRev": "e56de133e136a535f96e48972fa9a8a8d2e9dd8a",
+   "inputRev": "ad5901ebc1f6c9b3f46feeb1935d37157c46a5e3",
    "inherited": false,
    "configFile": "lakefile.toml"
   },
