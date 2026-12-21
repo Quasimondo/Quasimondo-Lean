@@ -9,7 +9,7 @@ project path. Instances working on mock-theta-census: check here before preparin
 
 | Folder | Result | mock-theta-census pin | Status |
 |---|---|---|---|
-| `IrrationalityCor54` | Irrationality paper (hexagon:2612.04450v1), Corollary 5.4: the seven third-order mock theta functions at `q = 1/b`, `\|b\| ≥ 2` | `ad5901ebc1f6c9b3f46feeb1935d37157c46a5e3` (= `lean/` of `e56de13`, tag `lean-root-e56de13`) | first submission (`f125a71`) failed: read-only build directory; fixed, resubmitted 21 Dec 2026 |
+| `IrrationalityCor54` | Irrationality paper (hexagon:2612.04450v1), Corollary 5.4: the seven third-order mock theta functions at `q = 1/b`, `\|b\| ≥ 2` | `ad5901ebc1f6c9b3f46feeb1935d37157c46a5e3` (= `lean/` of `e56de13`, tag `lean-root-e56de13`) | first submission (`f125a71`) failed: read-only build directory; fixed, resubmitted 21 Dec 2026 (`5e8483d`); mechanical verification passed 21 Dec 2026, in editorial review |
 
 ## How an entry is built
 
