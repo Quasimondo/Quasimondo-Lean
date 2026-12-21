@@ -1,0 +1,23 @@
+name = "ThirdOrderMockIrrationality"
+version = "0.1.0"
+defaultTargets = ["Challenge", "Solution"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"
+
+# The substantive formalisation (Lake package `MockTheta`, in the subdirectory `lean/`).
+[[require]]
+name = "MockTheta"
+git = "https://github.com/Quasimondo/mock-theta-census"
+rev = "e56de133e136a535f96e48972fa9a8a8d2e9dd8a"
+subDir = "lean"
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]

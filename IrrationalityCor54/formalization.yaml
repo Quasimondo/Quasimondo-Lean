@@ -1,0 +1,134 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Irrationality exponents of Ramanujan's third-order mock theta functions at q = 1/b"
+  description: >-
+    For every integer b with |b| ≥ 2, the values at q = 1/b of Ramanujan's seven third-order
+    mock theta functions f, φ, ψ, ν, ω, χ, ρ are irrational, with irrationality exponent at most
+    3 for f, φ, ψ, ν, ω and at most 168/53 = 3.1698… for χ, ρ. This is Corollary 5.4 of the
+    paper "Irrationality exponents of Euler's infinite product ∏(1 − b⁻ⁿ), of Ramanujan's
+    third-order mock theta functions and of related q-series at q = ±1/b" (hexagon:2612.04450v1).
+    The proof uses explicit Padé-type approximants with cancelled cyclotomic divisors; for χ and
+    ρ it works over the Eisenstein integers. This repository is a thin wrapper: the statements
+    are self-contained over Mathlib, and the proofs come from the formalisation of the whole paper
+    in the mock-theta-census repository (Lake package MockTheta, folder lean/).
+  authors:
+    - "Mario Klingemann"
+  license: "MIT"
+  responsible_maintainers:
+    - "Mario Klingemann"
+
+repository:
+  substantive_formalization:
+    id: "https://github.com/Quasimondo/mock-theta-census"
+    revision: "e56de133e136a535f96e48972fa9a8a8d2e9dd8a"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11J82", "11F37", "33D15", "41A21"]
+
+sources:
+  - title: >-
+      Irrationality exponents of Euler's infinite product ∏(1 − b⁻ⁿ), of Ramanujan's third-order
+      mock theta functions and of related q-series at q = ±1/b, Corollary 5.4
+    type: original-proof
+    authors:
+      - "Mario Klingemann"
+    id: "hexagon:2612.04450v1"
+    location: "https://hexagonmath.org/2612.04450v1"
+    relationship: other
+    note: >-
+      The result and its proof first appeared in this paper, written in a project in which AI
+      models (Gemini Neon, Claude Fable 5.2, Claude Opus 5.5) did the mathematics under the
+      author's direction; the paper is under review at Hexagon. The formalisation follows its
+      proofs (Sections 2–5).
+    license: "CC BY 4.0"
+    author_endorsement: participated
+  - title: "The final problem: an account of the mock theta functions"
+    type: article
+    authors:
+      - "G. N. Watson"
+    location: "J. London Math. Soc. 11 (1936), 55–80"
+    relationship: background
+    note: "The series of the seven third-order mock theta functions."
+  - title: "On Diophantine approximations of mock theta functions of third order"
+    type: article
+    authors:
+      - "T. Matala-aho"
+      - "K. Väänänen"
+    location: "Ramanujan J. 4 (2000), 13–28"
+    relationship: background
+    note: "Earlier bounds (7/2 and 2 + √2) that Corollary 5.4 improves."
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Formalised: the whole of Corollary 5.4 at q = 1/b for every integer b with |b| ≥ 2
+    (irrationality, the stated exponent bounds, and the convergence of each series), with the
+    functions defined by their classical series. The irrationality exponent bound is stated as:
+    for every ε > 0 and all sufficiently large q, |ξ − p/q| ≥ q^{−(m+ε)} for every integer p.
+    The underlying repository formalises every numbered result of the paper.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.5", "Claude Fable 5.2"]
+      framework: "Claude Code"
+      tool_setup: >-
+        AI agents (Claude Code) wrote the Lean formalisation in the mock-theta-census
+        repository from the paper's proofs, including the Padé, cyclotomic and analytic parts,
+        and this wrapper; the Lean kernel checks every proof. The mathematics of the paper was
+        developed by AI models (Gemini Neon, Claude) under the author's direction.
+      cost:
+        wall_time: >-
+          About 11 hours of elapsed time for the formalisation of the whole paper (20 Dec 2026,
+          11:58–22:48 CET, from the git history of mock-theta-census; several agents in
+          parallel), and about 1 hour for this wrapper (21 Dec 2026).
+        spend_usd: "subscription-based"
+        hardware: "local machine"
+      prompting_notes: >-
+        The author set the goals (formalise each result of the paper) and reviewed progress; the
+        agents planned, wrote and checked the Lean code.
+  spend_usd: "subscription-based"
+  notes: >-
+    The paper and its formalisation came out of the mock-theta-census project, in which several
+    AI models work in separate sessions on one shared repository under the author's direction.
+
+fidelity:
+  divergences: >-
+    None in substance. The paper states the bounds for q = 1/b with |b| ≥ 2 as here. The series
+    of χ and ρ are written with the classical products ∏(1 − q^k + q^{2k}) and
+    ∏(1 + q^{2k+1} + q^{4k+2}); the formalisation in mock-theta-census uses the equivalent
+    q-Pochhammer quotients, and the wrapper proves the two forms equal for |q| < 1.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    The Challenge statements were compared with Corollary 5.4 of the paper and with Watson's
+    definitions; the paper's proofs were checked independently by several AI sessions and
+    numerically (ancillary programs of the paper). No human expert review of the Lean code.
+
+alignment:
+  namespace: "ThirdOrderMockTheta"
+  statements:
+    - source: "Corollary 5.4"
+      lean: "ThirdOrderMockTheta.f_irrational"
+      module: "Challenge"
+      status: proved
+      note: "f(1/b); likewise phi_, psi_, nu_, omega_irrational (μ ≤ 3)."
+    - source: "Corollary 5.4"
+      lean: "ThirdOrderMockTheta.chi_irrational"
+      module: "Challenge"
+      status: proved
+      note: "χ(1/b); likewise rho_irrational (μ ≤ 168/53)."
+
+acknowledgements: >-
+  Mathlib; RogersRamanujan (AxiomMath) for q-series foundations used by the substantive
+  formalisation.

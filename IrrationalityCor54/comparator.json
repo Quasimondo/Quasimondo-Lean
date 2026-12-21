@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "ThirdOrderMockTheta.f_irrational",
+    "ThirdOrderMockTheta.phi_irrational",
+    "ThirdOrderMockTheta.psi_irrational",
+    "ThirdOrderMockTheta.nu_irrational",
+    "ThirdOrderMockTheta.omega_irrational",
+    "ThirdOrderMockTheta.chi_irrational",
+    "ThirdOrderMockTheta.rho_irrational"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
