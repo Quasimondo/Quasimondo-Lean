@@ -11,7 +11,7 @@ project path. Instances working on mock-theta-census: check here before preparin
 |---|---|---|---|
 | `IrrationalityCor54` | Irrationality paper (hexagon:2612.04450v1), Corollary 5.4: the seven third-order mock theta functions at `q = 1/b`, `\|b\| ≥ 2` | `ad5901ebc1f6c9b3f46feeb1935d37157c46a5e3` (= `lean/` of `e56de13`, tag `lean-root-e56de13`) | first submission (`f125a71`) failed: read-only build directory; fixed, resubmitted 21 Dec 2026 (`5e8483d`); mechanical verification passed; editorial review asked for the paper source as `type: paper`, `relationship: formalizes` (not `original-proof`); fixed, third submission 21 Dec 2026 |; **registered as PALOMAR-2026-12-22-000038** (v1, published 2026-12-22T06:31:33Z, commit `58b7a97`)
 | `EulerProductThm11` | Irrationality paper (hexagon:2612.04450v1), Theorem 1.1: Euler's product `∏ (1 − b⁻ⁿ)`, `\|b\| ≥ 2`, `μ ≤ 41π²/(21π² − 30)` | `ad5901ebc1f6c9b3f46feeb1935d37157c46a5e3` (same as above) | a new entry (not an update of `IrrationalityCor54`); submitted 23 Dec 2026 at `6315b78` (project path and Comparator configuration set explicitly to `EulerProductThm11/`, as the form defaults to the first entry); pre-submission check passed; mechanical verification passed (2026-12-23T15:04:49Z); editorial review passed; registration confirmed by the author 2026-12-23; not yet in the public registry data at 19:00 UTC |
-| `BlrConeSumsThm11` | BLR k = 1 paper (hexagon:2612.04997v1), Theorem 1.1: `P₁ = −½(Q)∞D₁ = −½S₁`, `P₃ = ½(Q)∞(1 − D₃) = ½(1 − S₃)` in `ℚ[[Q]]` | `ad5901ebc1f6c9b3f46feeb1935d37157c46a5e3` (same as above) | a new entry; prepared 23 Dec 2026, not yet submitted |
+| `BlrConeSumsThm11` | BLR k = 1 paper (hexagon:2612.04997v1), Theorem 1.1: `P₁ = −½(Q)∞D₁ = −½S₁`, `P₃ = ½(Q)∞(1 − D₃) = ½(1 − S₃)` in `ℚ[[Q]]` | `ad5901ebc1f6c9b3f46feeb1935d37157c46a5e3` (same as above) | a new entry; prepared 23 Dec 2026 (commit `76ad9d2`), waits until `EulerProductThm11` is published (one active submission at a time) |
 
 ## How an entry is built
 
@@ -89,3 +89,5 @@ status page link (Palomar does not send email).
   `Rat.instMetricSpace`; with the imports of the Solution the same statement may elaborate through
   `Rat.instNormedField`, and Comparator then reports that the statements do not match. Fix in the
   Solution: `attribute [local instance 1100] MetricSpace.toPseudoMetricSpace Rat.instMetricSpace`.
+- Palomar allows one active submission per submitter at a time: submit the next entry only after
+  the previous one is published.
