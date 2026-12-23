@@ -1,0 +1,146 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "q-hypergeometric series for the negative coefficients of two Maass forms of Bringmann, Lovejoy and Rolen"
+  description: >-
+    Bringmann, Lovejoy and Rolen (IMRN 2018) showed that F₁(1,1;q) = Σ_{n≥0}(−1)ⁿq^{n(n+1)/2}(q)_n
+    and F₃(1,1;q) give the positive coefficients of Maass cusp forms, and asked for
+    q-hypergeometric expressions for the coefficients at negative index. For k = ℓ = 1 these
+    are the cone sums P₁, P₃ of an indefinite binary quadratic form. This entry formalises
+    Theorem 1.1 of the paper "The negative coefficients of two q-hypergeometric Maass forms of
+    Bringmann, Lovejoy and Rolen" (hexagon:2612.04997v1): in ℚ[[Q]],
+    P₁ = −½(Q)∞Σ_{a,b≥1}Q^{ab}/(Q)_{a+b−1} = −½Σ_{n≥0}(Q)_nQ^{n+1}h_n and
+    P₃ = ½(Q)∞(1 − Σ_{a,b≥1}Q^{ab}/(Q)_{a+b}) = ½(1 − Σ_{n≥1}(Q)_{n−1}Qⁿh_n), with h_n the
+    Rogers–Szegő polynomial at 1. The proof uses formal power series only (a three-term
+    recurrence, the q-Mehler formula and a formal form of Kronecker's formula). This repository
+    is a thin wrapper: the statement is self-contained over Mathlib, and the proof comes from
+    the formalisation in the mock-theta-census repository (Lake package MockTheta, folder lean/;
+    pinned commit ad5901ebc1f6c9b3f46feeb1935d37157c46a5e3 is that folder at e56de13 as a
+    standalone package root).
+  authors:
+    - "Mario Klingemann"
+  license: "MIT"
+  responsible_maintainers:
+    - "Mario Klingemann"
+
+repository:
+  substantive_formalization:
+    id: "https://github.com/Quasimondo/mock-theta-census"
+    revision: "ad5901ebc1f6c9b3f46feeb1935d37157c46a5e3"
+
+classification:
+  arxiv: ["math.NT", "math.CO"]
+  msc2020: ["11F27", "11F37", "33D15", "05A30"]
+
+sources:
+  - title: >-
+      The negative coefficients of two q-hypergeometric Maass forms of Bringmann, Lovejoy and
+      Rolen, Theorem 1.1
+    type: paper
+    authors:
+      - "Mario Klingemann"
+    id: "hexagon:2612.04997v1"
+    location: "https://hexagonmath.org/2612.04997v1"
+    relationship: formalizes
+    note: >-
+      The result and its proof first appeared in this paper, written in a project in which AI
+      models (Gemini Neon, Claude Fable 5.2, Claude Opus 5.5) did the mathematics under the
+      author's direction; the paper was published on Hexagon on 20 Dec 2026. The formalisation
+      follows its proof (Theorem 1.3 with Propositions 4.6, 5.2, 6.2 and Kronecker's formula
+      in the formal form of Lemma 7.1). The second equalities, which the paper derives in
+      Lemma 3.2 and lists as not yet formalised, were formalised on 21 Dec 2026 and are included in the pinned commit.
+    license: "CC BY 4.0"
+    author_endorsement: participated
+  - title: "On some special families of q-hypergeometric Maass forms"
+    type: article
+    authors:
+      - "K. Bringmann"
+      - "J. Lovejoy"
+      - "L. Rolen"
+    location: "Int. Math. Res. Not. IMRN 2018, no. 18, 5537–5561; arXiv:1603.01783"
+    relationship: background
+    note: "Defines the Maass forms for F₁(1,1;q), F₃(1,1;q) and asks for the negative coefficients."
+  - title: "Mock Maass theta functions"
+    type: article
+    authors:
+      - "S. Zwegers"
+    location: "Q. J. Math. 63 (2012), 753–770"
+    relationship: background
+    note: "The functions Φ_{a,b} through which the Maass forms are given."
+
+related_formalizations:
+  - id: "https://github.com/Quasimondo/Quasimondo-Lean/tree/main/IrrationalityCor54"
+    relationship: other
+    note: >-
+      Another paper of the same project (PALOMAR-2026-12-22-000038); same substantive
+      formalisation and pin.
+  - id: "https://github.com/Quasimondo/Quasimondo-Lean/tree/main/EulerProductThm11"
+    relationship: other
+    note: "Another paper of the same project; same substantive formalisation and pin."
+
+status:
+  scope: >-
+    Formalised: the whole of Theorem 1.1, all four equalities, together with the convergence of
+    every sum and of the product (in ℚ[[Q]] with coefficientwise convergence). The cone sums are
+    sums over (n, ν) ∈ ℤ² of the terms defined in the paper's (1.3). Not part of this entry:
+    the interpretation as Maass forms (Corollary 1.2 of the paper), which the theorem does not
+    depend on.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.5", "Claude Fable 5.2"]
+      framework: "Claude Code"
+      tool_setup: >-
+        AI agents (Claude Code) wrote the Lean formalisation in the mock-theta-census
+        repository from the paper's proofs, and this wrapper; the Lean kernel checks every
+        proof. The mathematics of the paper was developed by AI models (Gemini Neon, Claude)
+        under the author's direction.
+      cost:
+        wall_time: >-
+          The formal proof was written between 9 and 21 Dec 2026 alongside other work (from the
+          git history of mock-theta-census: Propositions 4.6 and 5.2 on 9 Dec, Theorem 1.3 and the first
+          equalities on 15 Dec, the second equalities on 21 Dec); a few hours for this wrapper
+          (23 Dec 2026).
+        spend_usd: "subscription-based"
+        hardware: "local machine"
+      prompting_notes: >-
+        The author set the goals (formalise each result of the paper) and reviewed progress; the
+        agents planned, wrote and checked the Lean code.
+  spend_usd: "subscription-based"
+  notes: >-
+    The paper and its formalisation came out of the mock-theta-census project, in which several
+    AI models work in separate sessions on one shared repository under the author's direction.
+
+fidelity:
+  divergences: >-
+    None in substance. The paper states the identities in ℚ[[Q]] as here. The sums over a, b ≥ 1
+    and n ≥ 1 are written over a − 1, b − 1 and n − 1 in ℕ; the paper's division by 2 is written
+    as 2P = …; the Gaussian binomials are (Q)_n/((Q)_i(Q)_{n−i}) with power-series inverses.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    The Challenge statement was compared with Theorem 1.1 and (1.3) of the paper and checked
+    numerically from its definitions (all four identities and the expansions of P₁, P₃ printed
+    in the paper, up to Q³⁹). The paper's proofs were checked independently by several AI
+    sessions and by the programs in its ancillary files. No human expert review of the Lean code.
+
+alignment:
+  namespace: "BlrConeSums"
+  statements:
+    - source: "Theorem 1.1"
+      lean: "BlrConeSums.theorem_1_1"
+      module: "Challenge"
+      status: proved
+      note: "Both equalities for P₁ and for P₃, with the convergence of all sums and of (Q)∞."
+
+acknowledgements: >-
+  Mathlib; RogersRamanujan (AxiomMath) for q-series foundations used by the substantive
+  formalisation.
