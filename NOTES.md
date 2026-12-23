@@ -10,6 +10,7 @@ project path. Instances working on mock-theta-census: check here before preparin
 | Folder | Result | mock-theta-census pin | Status |
 |---|---|---|---|
 | `IrrationalityCor54` | Irrationality paper (hexagon:2612.04450v1), Corollary 5.4: the seven third-order mock theta functions at `q = 1/b`, `\|b\| ≥ 2` | `ad5901ebc1f6c9b3f46feeb1935d37157c46a5e3` (= `lean/` of `e56de13`, tag `lean-root-e56de13`) | first submission (`f125a71`) failed: read-only build directory; fixed, resubmitted 21 Dec 2026 (`5e8483d`); mechanical verification passed; editorial review asked for the paper source as `type: paper`, `relationship: formalizes` (not `original-proof`); fixed, third submission 21 Dec 2026 |
+| `EulerProductThm11` | Irrationality paper (hexagon:2612.04450v1), Theorem 1.1: Euler's product `∏ (1 − b⁻ⁿ)`, `\|b\| ≥ 2`, `μ ≤ 41π²/(21π² − 30)` | `ad5901ebc1f6c9b3f46feeb1935d37157c46a5e3` (same as above) | prepared 23 Dec 2026, a new entry (not an update of `IrrationalityCor54`); not yet submitted |
 
 ## How an entry is built
 
@@ -38,6 +39,19 @@ project path. Instances working on mock-theta-census: check here before preparin
 - Fresh checkout (everything fetched from GitHub, `lake exe cache get && lake build`), with the
   sources of MockTheta and RogersRamanujan read-only and only their `.lake` writable (as in
   Palomar's sandbox): builds (7954 jobs), manifest unchanged; axioms as above.
+
+## Checks for `EulerProductThm11` (23 Dec 2026)
+
+- `lake build`: both modules build; the only warning is the intended `sorry` of `Challenge.lean`.
+  `#print axioms EulerProduct.eulerProduct_irrational`: only `propext`, `Classical.choice`,
+  `Quot.sound`. The proof is `MockTheta.V239.theorem253` (file `MockTheta/IrrEuler.lean`).
+- `lake comparator --inadvisably-no-sandbox`: "Your solution is okay!". Negative control:
+  changing `≤` to `<` in the Challenge's `IrrationalityExponentLE` fails ("Const does not match").
+- Fresh copy (`.lake` removed, everything fetched, `lake exe cache get && lake build`) with the
+  sources of MockTheta and RogersRamanujan read-only and only their `.lake` writable: builds
+  (7856 jobs), manifest unchanged; axioms as above.
+- `formalization.yaml` validated against the published JSON schema (`jsonschema`); the source is
+  `type: paper`, `relationship: formalizes`, as the editorial review asked for the first entry.
 
 ## Submitting
 

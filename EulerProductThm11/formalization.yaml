@@ -1,0 +1,134 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Irrationality exponent of Euler's product ∏(1 − b⁻ⁿ)"
+  description: >-
+    For every integer b with |b| ≥ 2, Euler's product (1/b; 1/b)_∞ = ∏_{n≥1}(1 − b⁻ⁿ) is
+    irrational and its irrationality exponent is at most 41π²/(21π² − 30) = 2.2828…, improving
+    Bundschuh's bound 7/3 (1969/70). This is Theorem 1.1 of the paper "Irrationality exponents of
+    Euler's infinite product ∏(1 − b⁻ⁿ), of Ramanujan's third-order mock theta functions and of
+    related q-series at q = ±1/b" (hexagon:2612.04450v1). The proof uses the Padé approximants of
+    Matala-aho and Väänänen, divided by common cyclotomic factors. This repository is a thin
+    wrapper: the statement is self-contained over Mathlib, and the proof comes from the
+    formalisation of the whole paper in the mock-theta-census repository (Lake package
+    MockTheta, folder lean/; pinned commit ad5901ebc1f6c9b3f46feeb1935d37157c46a5e3 is that
+    folder at e56de13 as a standalone package root).
+  authors:
+    - "Mario Klingemann"
+  license: "MIT"
+  responsible_maintainers:
+    - "Mario Klingemann"
+
+repository:
+  substantive_formalization:
+    id: "https://github.com/Quasimondo/mock-theta-census"
+    revision: "ad5901ebc1f6c9b3f46feeb1935d37157c46a5e3"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11J82", "33D15", "41A21"]
+
+sources:
+  - title: >-
+      Irrationality exponents of Euler's infinite product ∏(1 − b⁻ⁿ), of Ramanujan's third-order
+      mock theta functions and of related q-series at q = ±1/b, Theorem 1.1
+    type: paper
+    authors:
+      - "Mario Klingemann"
+    id: "hexagon:2612.04450v1"
+    location: "https://hexagonmath.org/2612.04450v1"
+    relationship: formalizes
+    note: >-
+      The result and its proof first appeared in this paper, written in a project in which AI
+      models (Gemini Neon, Claude Fable 5.2, Claude Opus 5.5) did the mathematics under the
+      author's direction; the paper was published on Hexagon on 20 Dec 2026. The formalisation
+      follows its proof (Section 2, for both signs of b).
+    license: "CC BY 4.0"
+    author_endorsement: participated
+  - title: "Ein Satz über ganze Funktionen und Irrationalitätsaussagen"
+    type: article
+    authors:
+      - "P. Bundschuh"
+    location: "Invent. Math. 9 (1969/70), 175–184"
+    relationship: background
+    note: "The earlier bound 7/3 that Theorem 1.1 improves."
+  - title: "On restricted approximation measures of Jacobi's triple product"
+    type: article
+    authors:
+      - "L. Leinonen"
+      - "M. Leinonen"
+    location: "Ramanujan J. 63 (2024), 1–12"
+    relationship: background
+    note: "Describes Bundschuh's 7/3 as the best known bound for Euler's product."
+
+related_formalizations:
+  - id: "https://github.com/Quasimondo/Quasimondo-Lean/tree/main/IrrationalityCor54"
+    relationship: other
+    note: >-
+      Corollary 5.4 of the same paper (third-order mock theta functions at q = 1/b), registered
+      separately; same substantive formalisation and pin.
+
+status:
+  scope: >-
+    Formalised: the whole of Theorem 1.1 for every integer b with |b| ≥ 2 (both signs):
+    convergence of the product, irrationality of its value, and the exponent bound. The product
+    is stated as the limit of its partial products. The irrationality exponent bound is stated
+    as: for every ε > 0 and all sufficiently large q, |ξ − p/q| ≥ q^{−(m+ε)} for every integer p.
+    The underlying repository formalises every numbered result of the paper.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.5", "Claude Fable 5.2"]
+      framework: "Claude Code"
+      tool_setup: >-
+        AI agents (Claude Code) wrote the Lean formalisation in the mock-theta-census
+        repository from the paper's proofs, including the Padé, cyclotomic and analytic parts,
+        and this wrapper; the Lean kernel checks every proof. The mathematics of the paper was
+        developed by AI models (Gemini Neon, Claude) under the author's direction.
+      cost:
+        wall_time: >-
+          About 11 hours of elapsed time for the formalisation of the whole paper (20 Dec 2026,
+          11:58–22:48 CET, from the git history of mock-theta-census; several agents in
+          parallel), and under 1 hour for this wrapper (23 Dec 2026).
+        spend_usd: "subscription-based"
+        hardware: "local machine"
+      prompting_notes: >-
+        The author set the goals (formalise each result of the paper) and reviewed progress; the
+        agents planned, wrote and checked the Lean code.
+  spend_usd: "subscription-based"
+  notes: >-
+    The paper and its formalisation came out of the mock-theta-census project, in which several
+    AI models work in separate sessions on one shared repository under the author's direction.
+
+fidelity:
+  divergences: >-
+    None in substance. The paper states the bound for q = 1/b with |b| ≥ 2 as here. Its
+    product ∏_{n≥1}(1 − b⁻ⁿ) is written as the limit of the partial products
+    ∏_{n<N}(1 − (1/b)^{n+1}), so no convention for infinite products enters the statement.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    The Challenge statement was compared with Theorem 1.1 of the paper; the paper's proofs were
+    checked independently by several AI sessions and numerically (ancillary programs of the
+    paper). No human expert review of the Lean code.
+
+alignment:
+  namespace: "EulerProduct"
+  statements:
+    - source: "Theorem 1.1"
+      lean: "EulerProduct.eulerProduct_irrational"
+      module: "Challenge"
+      status: proved
+      note: "Convergence, irrationality and μ ≤ 41π²/(21π² − 30), for every integer |b| ≥ 2."
+
+acknowledgements: >-
+  Mathlib; RogersRamanujan (AxiomMath) for q-series foundations used by the substantive
+  formalisation.
