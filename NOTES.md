@@ -10,7 +10,7 @@ project path. Instances working on mock-theta-census: check here before preparin
 | Folder | Result | mock-theta-census pin | Status |
 |---|---|---|---|
 | `IrrationalityCor54` | Irrationality paper (hexagon:2612.04450v1), Corollary 5.4: the seven third-order mock theta functions at `q = 1/b`, `\|b\| ≥ 2` | `ad5901ebc1f6c9b3f46feeb1935d37157c46a5e3` (= `lean/` of `e56de13`, tag `lean-root-e56de13`) | first submission (`f125a71`) failed: read-only build directory; fixed, resubmitted 21 Dec 2026 (`5e8483d`); mechanical verification passed; editorial review asked for the paper source as `type: paper`, `relationship: formalizes` (not `original-proof`); fixed, third submission 21 Dec 2026 |
-| `EulerProductThm11` | Irrationality paper (hexagon:2612.04450v1), Theorem 1.1: Euler's product `∏ (1 − b⁻ⁿ)`, `\|b\| ≥ 2`, `μ ≤ 41π²/(21π² − 30)` | `ad5901ebc1f6c9b3f46feeb1935d37157c46a5e3` (same as above) | prepared 23 Dec 2026, a new entry (not an update of `IrrationalityCor54`); not yet submitted |
+| `EulerProductThm11` | Irrationality paper (hexagon:2612.04450v1), Theorem 1.1: Euler's product `∏ (1 − b⁻ⁿ)`, `\|b\| ≥ 2`, `μ ≤ 41π²/(21π² − 30)` | `ad5901ebc1f6c9b3f46feeb1935d37157c46a5e3` (same as above) | a new entry (not an update of `IrrationalityCor54`); submitted 23 Dec 2026 at `6315b78` (project path and Comparator configuration set explicitly to `EulerProductThm11/`, as the form defaults to the first entry); pre-submission check passed |
 
 ## How an entry is built
 
@@ -60,6 +60,9 @@ https://submit.palomar-registry.org/ with the repository, the full SHA of the pu
 status page link (Palomar does not send email).
 
 ## Lessons from the reviews
+
+- With several entries in the repository, the submission form defaults to the first folder for the
+  project path and the Comparator configuration; set both to the new entry's folder explicitly.
 
 - A result first published in a paper is `type: paper` (or `article`, `book`) with
   `relationship: formalizes`; `type: original-proof` is only for results first presented by the
