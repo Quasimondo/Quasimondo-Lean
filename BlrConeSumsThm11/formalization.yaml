@@ -77,7 +77,9 @@ related_formalizations:
       formalisation and pin.
   - id: "https://github.com/Quasimondo/Quasimondo-Lean/tree/main/EulerProductThm11"
     relationship: other
-    note: "Another paper of the same project; same substantive formalisation and pin."
+    note: >-
+      Another result of the same project (PALOMAR-2026-12-24-000116); same substantive
+      formalisation and pin.
 
 status:
   scope: >-
