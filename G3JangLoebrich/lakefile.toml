@@ -1,0 +1,24 @@
+name = "G3JangLoebrich"
+version = "0.1.0"
+defaultTargets = ["Challenge", "Solution"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"
+
+# The substantive formalisation (Lake package `MockTheta`): commit 3774340ec8e2c9c3d7fcede9370ea1c94803c0ec of mock-theta-census
+# (tag lean-root-e866d95), whose tree is the folder lean/ of e866d9586c18e229ad25dde2cc52fac966cdbc47.
+# Palomar ignores Lake's subDir, so the package root has to be the repository root.
+[[require]]
+name = "MockTheta"
+git = "https://github.com/Quasimondo/mock-theta-census"
+rev = "3774340ec8e2c9c3d7fcede9370ea1c94803c0ec"
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]

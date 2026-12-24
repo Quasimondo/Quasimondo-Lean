@@ -1,0 +1,166 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The rational function of the universal mock theta function g₃ at roots of unity, and the corrected conjecture of Jang and Löbrich"
+  description: >-
+    Jang and Löbrich (Proc. AMS 2017) computed radial limits of the universal mock theta
+    function g₃ at roots of unity and stated an identity between two finite sums as Conjecture
+    2.8. For a primitive m-th root of unity q, the finite expressions for g₃ at q that occur in
+    the literature are one rational function G_m(x; q) = N_m(x; q)/(1 + x^{3m}). This entry
+    formalises Theorem 3.2, Lemma 2.1 (b) and Corollary 4.1 of the paper "Radial limits of the
+    universal mock theta function g₃ at every root of unity, and a conjecture of Jang and
+    Löbrich" (hexagon:2612.05061v1): G_m equals the three expressions F_m^tail (Jang–Löbrich),
+    F_m^Sch (Schneider) and F_m^fwd (the block-resummed formula of Jang–Löbrich) in K(x); (1 + x^m)
+    divides N_m, so the poles of G_m lie on 1 − x^m + x^{2m} = 0; G_m is the unique rational
+    solution of f(xq) + x³f(x) + x² + x = 0; and the conjecture of Jang and Löbrich holds with
+    q^j in place of the printed q (with the printed q it holds for k = 1 and fails for k = 2 at
+    q = x = ζ₆). Everything is stated over an arbitrary field K. This repository is a thin
+    wrapper: the statement is self-contained over Mathlib, and the proof comes from the
+    formalisation in the mock-theta-census repository (Lake package MockTheta, folder lean/;
+    pinned commit 3774340ec8e2c9c3d7fcede9370ea1c94803c0ec is that folder at e866d958 as a
+    standalone package root).
+  authors:
+    - "Mario Klingemann"
+  license: "MIT"
+  responsible_maintainers:
+    - "Mario Klingemann"
+
+repository:
+  substantive_formalization:
+    id: "https://github.com/Quasimondo/mock-theta-census"
+    revision: "3774340ec8e2c9c3d7fcede9370ea1c94803c0ec"
+
+classification:
+  arxiv: ["math.NT", "math.CA"]
+  msc2020: ["11F37", "33D15", "11F27", "11B65"]
+
+sources:
+  - title: >-
+      Radial limits of the universal mock theta function g₃ at every root of unity, and a
+      conjecture of Jang and Löbrich, Theorem 3.2, Lemma 2.1 (b) and Corollary 4.1
+    type: paper
+    authors:
+      - "Mario Klingemann"
+    id: "hexagon:2612.05061v1"
+    location: "https://hexagonmath.org/2612.05061v1"
+    relationship: formalizes
+    note: >-
+      The results and their proofs first appeared in this paper, written in a project in which
+      AI models (Gemini Neon, Claude Fable 5.2, Claude Opus 5.5) did the mathematics under the
+      author's direction; the paper was published on Hexagon on 21 Dec 2026. Theorem 3.2 with
+      Lemma 2.1 (b) is Theorem C of its introduction. The formalisation follows the paper's
+      proofs through the cyclic shift equation (Lemmas 2.1 and 3.1).
+    license: "CC BY 4.0"
+    author_endorsement: participated
+  - title: "Radial limits of the universal mock theta function g₃"
+    type: article
+    authors:
+      - "M.-J. Jang"
+      - "S. Löbrich"
+    location: "Proc. Amer. Math. Soc. 145 (2017), no. 3, 925–935; arXiv:1504.05365"
+    relationship: background
+    note: >-
+      Theorems 2.2 and 2.5 give the expressions F_m^tail and F_m^fwd; Conjecture 2.8 is the
+      identity proved here in corrected form (Corollary 4.1 (b)), and the printed form is shown
+      to fail (Corollary 4.1 (c)).
+  - title: >-
+      Jacobi's triple product, mock theta functions, unimodal sequences and the q-bracket
+    type: article
+    authors:
+      - "R. Schneider"
+    location: "Int. J. Number Theory 14 (2018), no. 7, 1961–1981; arXiv:1608.07842"
+    relationship: background
+    note: "Theorem 6 gives the finite formula F_m^Sch."
+
+related_formalizations:
+  - id: "https://github.com/Quasimondo/Quasimondo-Lean/tree/main/IrrationalityCor54"
+    relationship: other
+    note: >-
+      Another paper of the same project (PALOMAR-2026-12-22-000038); same substantive
+      formalisation, earlier pin.
+  - id: "https://github.com/Quasimondo/Quasimondo-Lean/tree/main/EulerProductThm11"
+    relationship: other
+    note: >-
+      Another result of the same project (PALOMAR-2026-12-24-000116); same substantive
+      formalisation, earlier pin.
+  - id: "https://github.com/Quasimondo/Quasimondo-Lean/tree/main/BlrConeSumsThm11"
+    relationship: other
+    note: >-
+      Another paper of the same project (PALOMAR-2026-12-24-000292); same substantive
+      formalisation, earlier pin.
+
+status:
+  scope: >-
+    Formalised: the whole of Theorem 3.2 (the four equalities in K(x), the divisibility
+    (1 + x^m) | N_m in K[x], and the location of the poles in the form G_m = P/(1 − x^m + x^{2m})
+    with a polynomial P), Lemma 2.1 (b) (uniqueness of the rational solution of the shift
+    equation), and all three parts of Corollary 4.1. Not part of this entry: Lemma 2.1 (a), (c)
+    (also formalised in the pinned commit, as MockTheta.G3.lemmaP317) and the analytic results
+    of the paper (the radial limits, Theorems 5.2 and 7.2), which in the pinned commit assume an
+    identity from the proof of Lemma 3.6 of Jang and Löbrich as a hypothesis.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.5", "Claude Fable 5.2"]
+      framework: "Claude Code"
+      tool_setup: >-
+        AI agents (Claude Code) wrote the Lean formalisation in the mock-theta-census
+        repository from the paper's proofs, and this wrapper; the Lean kernel checks every
+        proof. The mathematics of the paper was developed by AI models (Gemini Neon, Claude)
+        under the author's direction.
+      cost:
+        wall_time: >-
+          The formal proof was written on 22 Dec 2026 alongside other work (git history of
+          mock-theta-census, commit 46df6cfa); about an hour for this wrapper (25 Dec 2026).
+        spend_usd: "subscription-based"
+        hardware: "local machine"
+      prompting_notes: >-
+        The author set the goals (formalise each result of the paper) and reviewed progress; the
+        agents planned, wrote and checked the Lean code.
+  spend_usd: "subscription-based"
+  notes: >-
+    The paper and its formalisation came out of the mock-theta-census project, in which several
+    AI models work in separate sessions on one shared repository under the author's direction.
+
+fidelity:
+  divergences: >-
+    The paper works in ℚ(q)(x) with q a complex root of unity (and with x ∈ ℂ^× in Corollary 4.1
+    (b), (c)); here q and x lie in an arbitrary field K, with 2 ≠ 0 assumed where ½ occurs, which
+    contains the paper's case. Identities "in K(x)" are stated at x = RatFunc.X with q embedded as
+    a constant. "The only poles of G_m are where 1 − x^m + x^{2m} = 0" is stated as
+    G_m = P/(1 − x^m + x^{2m}) for a polynomial P. In Corollary 4.1 (b) the condition
+    (x, q/x; q)_∞ = 0 is the vanishing of some finite product (x; q)_n (q/x; q)_n, and its
+    equivalence with x^m = 1 is part of the statement. Sums over j = 1, …, m are written over
+    j − 1 ∈ range m; f(xq) is the substitution x ↦ qx applied to numerator and denominator.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    The Challenge definitions were compared with Section 2 and Corollary 4.1 of the paper. The
+    paper's proofs were checked independently by several AI sessions and by the programs in its
+    ancillary files. No human expert review of the Lean code.
+
+alignment:
+  namespace: "G3JangLoebrich"
+  statements:
+    - source: "Theorem 3.2 and Lemma 2.1 (b)"
+      lean: "G3JangLoebrich.theorem_3_2"
+      module: "Challenge"
+      status: proved
+      note: "The four equalities, the divisibility, the pole location and the uniqueness."
+    - source: "Corollary 4.1"
+      lean: "G3JangLoebrich.corollary_4_1"
+      module: "Challenge"
+      status: proved
+      note: "Parts (a), (b) (both (4.2) and (4.3)) and (c)."
+
+acknowledgements: >-
+  Mathlib; RogersRamanujan (AxiomMath) for q-series foundations used by the substantive
+  formalisation.
