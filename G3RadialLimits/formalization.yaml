@@ -11,8 +11,10 @@ project:
     conjecture of Jang and Löbrich" (hexagon:2612.05061v1; Theorems A and B of its
     introduction): for x = ζ_b^a q^A, Q = q^B and every cusp h/k, g₃(x, Q) minus an explicit
     quotient of theta functions M(q), taken from a fixed set {0, M⁺, M⁻, M⁺/2, M⁻/2}, has a
-    radial limit, and the limit is given in closed form by the rational function G_{k′} of the
-    paper (or, on the boundary ‖α‖ = 1/6, by a constant term of its Laurent expansion). The
+    radial limit. Away from the boundary ‖α‖ = 1/6 the limit is the rational function F^Sch_{k′}
+    of the paper at the cusp parameters, which equals the displayed quotient G_{k′} =
+    N_{k′}/(1 + x^{3k′}) when α ≠ 1/2 (at α = 1/2 that denominator vanishes); on the boundary the
+    limit is a constant term of a Laurent expansion. The
     statement is self-contained over Mathlib; the proof comes from the formalisation in the
     mock-theta-census repository (Lake package MockTheta, folder lean/; pinned commit
     be4aba7b5800a7b6190066ca083f5eafebd8b1a8 is that folder at a12233dd as a standalone
