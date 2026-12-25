@@ -13,6 +13,7 @@ project path. Instances working on mock-theta-census: check here before preparin
 | `EulerProductThm11` | Irrationality paper (hexagon:2612.04450v1), Theorem 1.1: Euler's product `∏ (1 − b⁻ⁿ)`, `\|b\| ≥ 2`, `μ ≤ 41π²/(21π² − 30)` | `ad5901ebc1f6c9b3f46feeb1935d37157c46a5e3` (same as above) | a new entry (not an update of `IrrationalityCor54`); submitted 23 Dec 2026 at `6315b78` (project path and Comparator configuration set explicitly to `EulerProductThm11/`, as the form defaults to the first entry); pre-submission check passed; mechanical verification passed (2026-12-23T15:04:49Z); editorial review passed; registration confirmed by the author 2026-12-23; **registered as PALOMAR-2026-12-24-000116** (v1, published 2026-12-24T07:14:46Z, commit `6315b78`) |
 | `BlrConeSumsThm11` | BLR k = 1 paper (hexagon:2612.04997v1), Theorem 1.1: `P₁ = −½(Q)∞D₁ = −½S₁`, `P₃ = ½(Q)∞(1 − D₃) = ½(1 − S₃)` in `ℚ[[Q]]` | `ad5901ebc1f6c9b3f46feeb1935d37157c46a5e3` (same as above) | a new entry; prepared 23 Dec 2026 (commit `76ad9d2`), `EulerProductThm11` published 24 Dec 2026; submitted 24 Dec 2026 at `ff131c3`; mechanical verification and editorial review passed; submitted for publication 24 Dec 2026; **registered as PALOMAR-2026-12-24-000292** (v1, published 2026-12-24T21:17:34Z, commit `ff131c3`) |
 | `G3JangLoebrich` | g₃ paper (hexagon:2612.05061v1), Theorem 3.2 with Lemma 2.1 (b) and Corollary 4.1: `G_m = F^tail = F^Sch = F^fwd` in `K(x)`, the poles, uniqueness for the shift equation, the corrected Conjecture 2.8 of Jang–Löbrich | `3774340ec8e2c9c3d7fcede9370ea1c94803c0ec` (= `lean/` of `e866d958`, tag `lean-root-e866d95`) | a new entry; prepared 25 Dec 2026; submitted 25 Dec 2026 at `cb87fe9`; review comments (Jang–Löbrich source as `adapts`; finite-factor convention for `(x, q/x; q)_∞ = 0` in the module documentation) came after the publication request and are fixed in a later commit, to be submitted as version 2 once v1 is published; **registered as PALOMAR-2026-12-25-000145** (v1, published 2026-12-25T12:23:02Z, commit `cb87fe9`) |
+| `G3RadialLimits` | g₃ paper (hexagon:2612.05061v1), Theorems 5.2, 7.2 and Corollaries 5.3, 7.3: the radial limits of `g₃ − M` at every cusp, without the cited results of Jang–Löbrich (both proved in MockTheta) | `be4aba7b5800a7b6190066ca083f5eafebd8b1a8` (= `lean/` of `a12233dd`, tag `lean-root-a12233d`) | a new entry; prepared 25 Dec 2026; to be submitted after `G3JangLoebrich` v2 (submitted 25 Dec 2026 at `796d794`) is through |
 
 ## How an entry is built
 
@@ -87,6 +88,24 @@ project path. Instances working on mock-theta-census: check here before preparin
 - Fresh copy (`.lake` removed, everything fetched, `lake exe cache get && lake build`) with the
   sources of MockTheta and RogersRamanujan read-only and only their `.lake` writable: builds
   (6505 jobs), manifest unchanged, MockTheta at the pin; axioms as above.
+- `formalization.yaml` validated against the published JSON schema.
+
+## Checks for `G3RadialLimits` (25 Dec 2026)
+
+- New pin: identity (7) and Theorem 2.5 of Jang–Löbrich were proved in MockTheta on 25 Dec 2026
+  (`MockTheta/N77BJL7.lean`, `N77BJL25.lean`, commits `3288bbde`, `e47a4520`), so this entry pins
+  `lean/` of `a12233dd` (tag `lean-root-a12233d`).
+- Challenge definitions and statements generated from the MockTheta sources (`g3_*` names kept,
+  `(a; q)_n`, `(a; q)_∞` notation replaced by `qPoch`, `qPochInf`), so they agree by unfolding.
+- `lake build`: both modules build; the only warnings in the entry are the six intended `sorry`s
+  of `Challenge.lean`. `#print axioms` on all six theorems: only `propext`, `Classical.choice`,
+  `Quot.sound`.
+- `lake comparator --inadvisably-no-sandbox`: "Your solution is okay!". Negative control:
+  changing `3 * (1 / 2 - A / B)` to `2 * (1 / 2 - A / B)` in the limit of `theorem_7_2` fails
+  ("statement do not match").
+- Fresh copy (everything fetched, `lake exe cache get && lake build`) with the sources of
+  MockTheta and RogersRamanujan read-only: builds (18497 jobs), manifest unchanged, MockTheta at
+  the pin.
 - `formalization.yaml` validated against the published JSON schema.
 
 ## Submitting

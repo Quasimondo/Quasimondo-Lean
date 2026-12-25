@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "G3RadialLimits.theorem_5_2",
+    "G3RadialLimits.theorem_5_2_three_dvd",
+    "G3RadialLimits.corollary_5_3",
+    "G3RadialLimits.corollary_5_3_G",
+    "G3RadialLimits.theorem_7_2",
+    "G3RadialLimits.corollary_7_3"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

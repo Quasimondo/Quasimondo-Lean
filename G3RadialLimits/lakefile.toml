@@ -1,0 +1,24 @@
+name = "G3RadialLimits"
+version = "0.1.0"
+defaultTargets = ["Challenge", "Solution"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"
+
+# The substantive formalisation (Lake package `MockTheta`): commit be4aba7b5800a7b6190066ca083f5eafebd8b1a8 of mock-theta-census
+# (tag lean-root-a12233d), whose tree is the folder lean/ of a12233dd12109905d77fbf7604d684846bee6d6a.
+# Palomar ignores Lake's subDir, so the package root has to be the repository root.
+[[require]]
+name = "MockTheta"
+git = "https://github.com/Quasimondo/mock-theta-census"
+rev = "be4aba7b5800a7b6190066ca083f5eafebd8b1a8"
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]

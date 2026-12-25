@@ -1,0 +1,186 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Radial limits of the universal mock theta function g₃ at every root of unity"
+  description: >-
+    Jang and Löbrich (Proc. AMS 2017) computed the radial limits of the universal mock theta
+    function g₃(x, q) at roots of unity in the range where its defining series converges at the
+    cusp. This entry formalises Theorem 5.2, Corollary 5.3, Theorem 7.2 and Corollary 7.3 of the
+    paper "Radial limits of the universal mock theta function g₃ at every root of unity, and a
+    conjecture of Jang and Löbrich" (hexagon:2612.05061v1; Theorems A and B of its
+    introduction): for x = ζ_b^a q^A, Q = q^B and every cusp h/k, g₃(x, Q) minus an explicit
+    quotient of theta functions M(q), taken from a fixed set {0, M⁺, M⁻, M⁺/2, M⁻/2}, has a
+    radial limit, and the limit is given in closed form by the rational function G_{k′} of the
+    paper (or, on the boundary ‖α‖ = 1/6, by a constant term of its Laurent expansion). The
+    statement is self-contained over Mathlib; the proof comes from the formalisation in the
+    mock-theta-census repository (Lake package MockTheta, folder lean/; pinned commit
+    be4aba7b5800a7b6190066ca083f5eafebd8b1a8 is that folder at a12233dd as a standalone
+    package root), which also proves the two results of Jang and Löbrich that the paper cites
+    (identity (7) in the proof of their Lemma 3.6, and their Theorem 2.5).
+  authors:
+    - "Mario Klingemann"
+  license: "MIT"
+  responsible_maintainers:
+    - "Mario Klingemann"
+
+repository:
+  substantive_formalization:
+    id: "https://github.com/Quasimondo/mock-theta-census"
+    revision: "be4aba7b5800a7b6190066ca083f5eafebd8b1a8"
+
+classification:
+  arxiv: ["math.NT", "math.CA"]
+  msc2020: ["11F37", "33D15", "11F27", "11B65"]
+
+sources:
+  - title: >-
+      Radial limits of the universal mock theta function g₃ at every root of unity, and a
+      conjecture of Jang and Löbrich, Theorem 5.2, Corollary 5.3, Theorem 7.2 and Corollary 7.3
+    type: paper
+    authors:
+      - "Mario Klingemann"
+    id: "hexagon:2612.05061v1"
+    location: "https://hexagonmath.org/2612.05061v1"
+    relationship: formalizes
+    note: >-
+      The results and their proofs first appeared in this paper, written in a project in which
+      AI models (Gemini Neon, Claude Fable 5.2, Claude Opus 5.5) did the mathematics under the
+      author's direction; the paper was published on Hexagon on 21 Dec 2026. Theorems 5.2 and
+      7.2 with Corollaries 5.3 and 7.3 are Theorems A and B of its introduction. The
+      formalisation follows the paper's proofs: the decomposition (4.3) of g₃ into a finite
+      part, an Appell–Lerch sum and the quotient M, the decay of the Appell–Lerch part (Lemma
+      5.1), and the Laurent expansion on the boundary (Lemma 7.1).
+    license: "CC BY 4.0"
+    author_endorsement: participated
+  - title: "Radial limits of the universal mock theta function g₃"
+    type: article
+    authors:
+      - "M.-J. Jang"
+      - "S. Löbrich"
+    location: "Proc. Amer. Math. Soc. 145 (2017), no. 3, 925–935; arXiv:1504.05365"
+    relationship: adapts
+    note: >-
+      The paper extends their radial limits (Theorem 2.5, for α in (1/6, 5/6)) to every cusp and
+      uses identity (7) from the proof of their Lemma 3.6 for the decomposition (4.3). The paper
+      cites both; the formalisation proves both (MockTheta.N77.n77_g3_JL7 and n77_g3_JL25), so no
+      cited result is assumed.
+related_formalizations:
+  - id: "https://github.com/Quasimondo/Quasimondo-Lean/tree/main/G3JangLoebrich"
+    relationship: other
+    note: >-
+      The algebraic results of the same paper (Theorem 3.2, Lemma 2.1 (b), Corollary 4.1;
+      PALOMAR-2026-12-25-000145), whose rational functions G_m, F_m^tail, F_m^Sch, F_m^fwd give
+      the limits here; same substantive formalisation, earlier pin.
+  - id: "https://github.com/Quasimondo/Quasimondo-Lean/tree/main/IrrationalityCor54"
+    relationship: other
+    note: >-
+      Another paper of the same project (PALOMAR-2026-12-22-000038); same substantive
+      formalisation, earlier pin.
+  - id: "https://github.com/Quasimondo/Quasimondo-Lean/tree/main/EulerProductThm11"
+    relationship: other
+    note: >-
+      Another result of the same project (PALOMAR-2026-12-24-000116); same substantive
+      formalisation, earlier pin.
+  - id: "https://github.com/Quasimondo/Quasimondo-Lean/tree/main/BlrConeSumsThm11"
+    relationship: other
+    note: >-
+      Another paper of the same project (PALOMAR-2026-12-24-000292); same substantive
+      formalisation, earlier pin.
+
+status:
+  scope: >-
+    Formalised: Theorem 5.2 (the limit for ‖α‖ < 1/6, its identification as G = F^tail = F^Sch,
+    = F^fwd for α ≠ 0, and the formula for 3 | k′), Corollary 5.3 (the limits for α ∉ {1/6,
+    5/6}, with M in {0, M⁺, M⁻}), Theorem 7.2 (the boundary ‖α‖ = 1/6: existence of the Laurent
+    expansion and the limit) and Corollary 7.3 (every cusp, with M in {0, M⁺, M⁻, M⁺/2, M⁻/2}),
+    without hypotheses. Not part of this entry: the modularity of M^± (Lemma 3.1 of Jang and
+    Löbrich, formalised in the pinned commit as MockTheta.M1.m1_modular and bundled there in
+    MockTheta.N77.n77_corollary104_modular), and the remark on Rhoades' question, which is not
+    formalised.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.5", "Claude Fable 5.2"]
+      framework: "Claude Code"
+      tool_setup: >-
+        AI agents (Claude Code) wrote the Lean formalisation in the mock-theta-census
+        repository from the paper's proofs, and this wrapper; the Lean kernel checks every
+        proof. The mathematics of the paper was developed by AI models (Gemini Neon, Claude)
+        under the author's direction.
+      cost:
+        wall_time: >-
+          The formal proofs were written between 22 and 25 Dec 2026 alongside other work (git
+          history of mock-theta-census; the two cited results of Jang and Löbrich were proved
+          on 25 Dec, commits 3288bbde and e47a4520); about an hour for this wrapper (25 Dec 2026).
+        spend_usd: "subscription-based"
+        hardware: "local machine"
+      prompting_notes: >-
+        The author set the goals (formalise each result of the paper) and reviewed progress; the
+        agents planned, wrote and checked the Lean code.
+  spend_usd: "subscription-based"
+  notes: >-
+    The paper and its formalisation came out of the mock-theta-census project, in which several
+    AI models work in separate sessions on one shared repository under the author's direction.
+
+fidelity:
+  divergences: >-
+    ‖α‖ < 1/6 is written α < 1/6 ∨ 5/6 < α and ‖α‖ = 1/6 as α = 1/6 ∨ α = 5/6, with α the
+    fractional part in [0, 1). The limits are the radial ones, q = ζ_k^h e^{−t}, t → 0⁺, as in
+    the paper, and q^{B/2} on the ray is e^{πihB′/k′}e^{−Bt/2}. G_m is the quotient
+    N_m/(1 + x^{3m}); where 1 + X₀^{3k′} = 0 (α = 1/2) it is not defined, so there the limit is
+    stated as F^Sch_{k′}(X₀; Q₀), which equals G_{k′} as a rational function (Theorem 3.2). In
+    Theorem 7.2 the Laurent remainder O(u) is weakened to o(1) in the hypothesis on R, C₀ (a
+    stronger statement), and the existence of R, C₀ is proved. g₃ is the tsum over n ≥ 1 and
+    (x; Q)_∞ the limit of the partial products.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    The Challenge definitions were compared with Sections 2, 4, 5 and 7 of the paper. The
+    paper's proofs were checked independently by several AI sessions and by the programs in its
+    ancillary files. No human expert review of the Lean code.
+
+alignment:
+  namespace: "G3RadialLimits"
+  statements:
+    - source: "Theorem 5.2"
+      lean: "G3RadialLimits.theorem_5_2"
+      module: "Challenge"
+      status: proved
+      note: "The limit for ‖α‖ < 1/6 and G = F^tail = F^Sch (= F^fwd for α ≠ 0)."
+    - source: "Theorem 5.2, last clause"
+      lean: "G3RadialLimits.theorem_5_2_three_dvd"
+      module: "Challenge"
+      status: proved
+      note: "The limit for k′ = 3ℓ."
+    - source: "Corollary 5.3"
+      lean: "G3RadialLimits.corollary_5_3"
+      module: "Challenge"
+      status: proved
+      note: "The limit F^Sch for α ∉ {1/6, 5/6}."
+    - source: "Corollary 5.3, with G"
+      lean: "G3RadialLimits.corollary_5_3_G"
+      module: "Challenge"
+      status: proved
+      note: "The limit G for α ∉ {1/6, 1/2, 5/6}."
+    - source: "Theorem 7.2"
+      lean: "G3RadialLimits.theorem_7_2"
+      module: "Challenge"
+      status: proved
+      note: "The boundary ‖α‖ = 1/6."
+    - source: "Corollary 7.3"
+      lean: "G3RadialLimits.corollary_7_3"
+      module: "Challenge"
+      status: proved
+      note: "Every cusp."
+
+acknowledgements: >-
+  Mathlib; RogersRamanujan (AxiomMath) for q-series foundations used by the substantive
+  formalisation.
