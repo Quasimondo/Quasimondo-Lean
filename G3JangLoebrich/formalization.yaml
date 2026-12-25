@@ -59,11 +59,12 @@ sources:
       - "M.-J. Jang"
       - "S. Löbrich"
     location: "Proc. Amer. Math. Soc. 145 (2017), no. 3, 925–935; arXiv:1504.05365"
-    relationship: background
+    relationship: adapts
     note: >-
-      Theorems 2.2 and 2.5 give the expressions F_m^tail and F_m^fwd; Conjecture 2.8 is the
-      identity proved here in corrected form (Corollary 4.1 (b)), and the printed form is shown
-      to fail (Corollary 4.1 (c)).
+      Theorems 2.2 and 2.5 give the expressions F_m^tail and F_m^fwd. Conjecture 2.8 is the
+      identity proved here in corrected form (Corollary 4.1 (b)): as printed it has q where q^j
+      is meant; in that form it holds for k = 1 only, and Corollary 4.1 (c) gives the
+      counterexample k = 2, q = x = ζ₆.
   - title: >-
       Jacobi's triple product, mock theta functions, unimodal sequences and the q-bracket
     type: article
@@ -135,7 +136,9 @@ fidelity:
     a constant. "The only poles of G_m are where 1 − x^m + x^{2m} = 0" is stated as
     G_m = P/(1 − x^m + x^{2m}) for a polynomial P. In Corollary 4.1 (b) the condition
     (x, q/x; q)_∞ = 0 is the vanishing of some finite product (x; q)_n (q/x; q)_n, and its
-    equivalence with x^m = 1 is part of the statement. Sums over j = 1, …, m are written over
+    equivalence with x^m = 1 is part of the statement; this convention is also stated in the
+    module documentation (for |x^m| ≠ 1 the partial products may tend to 0 without a vanishing
+    factor, e.g. x^m = 2, so the identity is stated at x^m = 1 only). Sums over j = 1, …, m are written over
     j − 1 ∈ range m; f(xq) is the substitution x ↦ qx applied to numerator and denominator.
 
 review:

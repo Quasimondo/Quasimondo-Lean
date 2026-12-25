@@ -24,11 +24,20 @@ Let `m ≥ 1` and let `q` be a primitive `m`-th root of unity. With
 `f(xq) + x³f(x) + x² + x = 0`. **Corollary 4.1.** For a primitive `3k`-th root of unity `q`:
 (a) `G_{3k} = (1 − x^{3k} + x^{6k})^{−1} M_k(x; q)` with
 `M_k(x; q) = Σ_{j=1}^k (−1)^j x^{3j−2} q^{−(3j+1)j/2} (q^j(1 + x^{3k}q^k) + x(1 + x^{3k}q^{2k}))`;
-(b) at the zeros of `(x, q/x; q)_∞`, i.e. `x^{3k} = 1`, this equals
+(b) at the points `x^{3k} = 1` (see the convention below), this equals
 `−x^{−1} + x^{−2} Σ_{j=1}^{3k} (q/x; q)_{j−1}(x; q)_j q^j` (the corrected conjecture), and more
 generally `½N_m(x; q) = −x^{−1} + x^{−2} Σ_{j=1}^m (q/x; q)_{j−1}(x; q)_j q^j` at `x^m = 1`;
 (c) with `q` in place of `q^j` (the conjecture as printed) the identity holds for `k = 1` and fails
 for `k = 2` at `q = x = ζ₆`.
+
+**The domain of (b).** The paper describes the points of (b) as the zeros of
+`(x, q/x; q)_∞`. Here "`(x, q/x; q)_∞ = 0`" means that a finite factor vanishes, i.e. that
+`(x; q)_n (q/x; q)_n = 0` for some `n`, and for `x ≠ 0` this is equivalent to `x^m = 1`
+(part of `corollary_4_1`). It is not the vanishing of the limit of the partial products: for
+a complex primitive `m`-th root of unity `q`, each full block of `m` factors of the paired
+product is `(1 − x^m)(1 − x^{−m})`, which is `−½` for `x^m = 2`, so there the partial
+products tend to `0` although no factor vanishes. The corrected identity is stated, and
+proved, at the points `x^m = 1` (`x^{3k} = 1`) only.
 
 The paper works in `ℚ(q)(x)` and with `x ∈ ℂ^×`; here `q, x` lie in an arbitrary field `K`
 (with `2 ≠ 0` where `½` occurs), and the identities in `K(x)` are stated for
